@@ -1,7 +1,7 @@
 /* SLS — Search engine backed by SQLite (sql.js-httpvfs) over HTTP Range.
  *
  * The browser never downloads the whole dataset: queries run against
- * data/papers.sqlite in a Web Worker, which fetches only the few KB of B-tree
+ * data/papers.bin in a Web Worker, which fetches only the few KB of B-tree
  * pages each query touches. Results are paginated at the SQL level (LIMIT/
  * OFFSET) so even a broad browse reads almost nothing up front.
  */
@@ -29,7 +29,7 @@ const SearchEngine = {
           from: "inline",
           config: {
             serverMode: "full",
-            url: abs("data/papers.sqlite"),
+            url: abs("data/papers.bin"),
             requestChunkSize: 4096, // matches the DB page_size
           },
         },

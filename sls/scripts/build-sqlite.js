@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds a static SQLite database (data/papers.sqlite) with an FTS5 full-text
+ * Builds a static SQLite database (data/papers.bin) with an FTS5 full-text
  * index, for querying directly from the browser via sql.js-httpvfs over HTTP
  * Range requests — so the page fetches only the few KB of B-tree pages each
  * query touches instead of the whole dataset up front.
@@ -14,7 +14,7 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync, existsSync, rmSync, statSync } from "fs";
 import { trimJournals } from "./trim.js";
 
-const OUT = "data/papers.sqlite";
+const OUT = "data/papers.bin";
 
 // DBLP doesn't tag posters/demos, but their titles almost always announce it
 // ("Poster: …", "Demo: …", "Demonstration of …"). Derive the type here so the

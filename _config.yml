@@ -56,3 +56,8 @@ exclude:
   - sls/package.json
   - sls/package-lock.json
   - sls/README.md
+  - sls/data/dblp.xml.gz
+  - sls/data/raw-dblp.json
+  - sls/data/dblp-meta.json
+  - "research 2.md"
+  - _pages/g2.JPEG

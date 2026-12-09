@@ -55,13 +55,13 @@ SLS/
 │   ├── config.js               # Venue definitions
 │   ├── import-dblp-dump.js     # Download the DBLP XML dump and pick out our venues (default)
 │   ├── fetch-dblp.js           # Older path: page through the DBLP search API
-│   ├── build-sqlite.js         # Build data/papers.sqlite with a full-text index
+│   ├── build-sqlite.js         # Build data/papers.bin with a full-text index
 │   └── trim.js                 # Cap journals to their newest entries
 ├── data/                       # Generated, not committed (see .gitignore)
 │   ├── dblp.xml.gz             # The DBLP dump (~1.1 GB, kept to skip re-downloads)
 │   ├── raw-dblp.json           # Papers for our venues
 │   ├── dblp-meta.json          # Per-venue counts and the dump's date
-│   └── papers.sqlite           # What the browser queries
+│   └── papers.bin           # What the browser queries
 ├── index.html                  # Single-page application
 ├── css/                        # style.css, sls-filters.css
 ├── js/
@@ -69,7 +69,7 @@ SLS/
 │   ├── utils.js                # Venue names, groups, helpers
 │   ├── filters.js              # Filter state + URL sync
 │   ├── filter-ui.js            # Venue and type dropdowns
-│   ├── search.js               # Queries against papers.sqlite
+│   ├── search.js               # Queries against papers.bin
 │   └── app.js                  # Rendering and events
 ├── assets/favicon.svg
 └── package.json
@@ -77,9 +77,9 @@ SLS/
 
 ### How it works
 
-1. **Build time**: `scripts/import-dblp-dump.js` downloads the official [DBLP XML dump](https://dblp.org/xml/) and keeps the papers from the venues in `scripts/config.js`. `scripts/build-sqlite.js` turns them into `data/papers.sqlite` with an FTS5 full-text index.
+1. **Build time**: `scripts/import-dblp-dump.js` downloads the official [DBLP XML dump](https://dblp.org/xml/) and keeps the papers from the venues in `scripts/config.js`. `scripts/build-sqlite.js` turns them into `data/papers.bin` with an FTS5 full-text index.
 
-2. **Runtime**: the browser opens `data/papers.sqlite` with [sql.js-httpvfs](https://github.com/phiresky/sql.js-httpvfs) and fetches only the few KB of the file each query needs, using HTTP Range requests. There is no server-side code.
+2. **Runtime**: the browser opens `data/papers.bin` with [sql.js-httpvfs](https://github.com/phiresky/sql.js-httpvfs) and fetches only the few KB of the file each query needs, using HTTP Range requests. There is no server-side code.
 
 3. **Deployment**: copy the folder to any static host that supports Range requests. On the SPRING site it lives under `sls/` and is uploaded with the rest of the site.
 
@@ -104,7 +104,7 @@ npm install
 npm run build-data
 ```
 
-This downloads the DBLP dump (~1.1 GB) on the first run, reads it once (a few minutes), and builds `data/papers.sqlite`. Later runs download the dump again only when DBLP has published a newer one; DBLP updates it every few days.
+This downloads the DBLP dump (~1.1 GB) on the first run, reads it once (a few minutes), and builds `data/papers.bin`. Later runs download the dump again only when DBLP has published a newer one; DBLP updates it every few days.
 
 ### Run locally
 
@@ -134,7 +134,7 @@ Flags: `--no-download` uses the dump already in `data/`; `--dump=<path>` reads a
 
 ### `npm run build-sqlite`
 
-Builds `data/papers.sqlite`: one row per paper, an FTS5 index over title, authors and abstract, and indexes for browsing by year and venue. Journals are capped to their newest `JOURNAL_MAX_ENTRIES` papers (`scripts/config.js`); conferences keep their full history. Posters and demos are recognised from their titles.
+Builds `data/papers.bin`: one row per paper, an FTS5 index over title, authors and abstract, and indexes for browsing by year and venue. Journals are capped to their newest `JOURNAL_MAX_ENTRIES` papers (`scripts/config.js`); conferences keep their full history. Posters and demos are recognised from their titles.
 
 ### `npm run fetch-dblp` (older path)
 
@@ -205,7 +205,7 @@ npm run build-sqlite
 
 ## Deployment
 
-SLS is fully static: serve `index.html`, `css/`, `js/`, `assets/` and `data/papers.sqlite` from any host that supports HTTP Range requests. `data/` is not committed, so build it before uploading.
+SLS is fully static: serve `index.html`, `css/`, `js/`, `assets/` and `data/papers.bin` from any host that supports HTTP Range requests. `data/` is not committed, so build it before uploading. The file is a SQLite database named `.bin` because some servers, including IIT Delhi's, refuse to serve `.sqlite` files.
 
 On the SPRING lab site, SLS lives in the site repository under `sls/` (added with `git subtree`) and is uploaded with the rest of the site.
 
@@ -219,7 +219,7 @@ DBLP adds papers when proceedings come out and republishes the dump every few da
 npm run build-data
 ```
 
-Then upload the new `data/papers.sqlite`.
+Then upload the new `data/papers.bin`.
 
 ---
 
@@ -237,7 +237,7 @@ Then upload the new `data/papers.sqlite`.
 |--------|---------|-------------|
 | `build-data` | import-dump + build-sqlite | Full pipeline from the DBLP dump |
 | `import-dump` | `node scripts/import-dblp-dump.js` | Download the dump if newer, write `data/raw-dblp.json` |
-| `build-sqlite` | `node scripts/build-sqlite.js` | Build `data/papers.sqlite` |
+| `build-sqlite` | `node scripts/build-sqlite.js` | Build `data/papers.bin` |
 | `build-data-api` | fetch-dblp + build-sqlite | Older pipeline through the DBLP search API |
 | `fetch-dblp` | `node scripts/fetch-dblp.js` | Page through the DBLP search API |
 | `serve` | `npx serve . -l 8000` | Start a local server with Range support |
@@ -248,7 +248,7 @@ Then upload the new `data/papers.sqlite`.
 
 ### "Loading search index..." never finishes
 
-`data/papers.sqlite` is missing, or the server does not support HTTP Range requests. Run `npm run build-data`, and serve the folder with `npx serve` or another Range-capable server.
+`data/papers.bin` is missing, or the server does not support HTTP Range requests. Run `npm run build-data`, and serve the folder with `npx serve` or another Range-capable server.
 
 ### The dump download fails or returns a web page
 
