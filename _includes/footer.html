@@ -13,6 +13,9 @@
 
 		</div>
 		<div class="col-sm-4">
+		  Other links:<br />
+		  <a href="https://spring.iitd.ac.in/docs/">Documentation</a><br />
+		  <a href="{{ site.url }}{{ site.baseurl }}/sls/">Security Literature Search</a>
 		  <!-- Funding:<br />
       - StG and CoG from the <a href="https://erc.europa.eu">ERC</a><br /> -->
 		  <!-- - <a href="http://www.nwo.nl/en/research-and-results/programmes/Talent+Scheme">Vidi </a> and <a href='https://www.fom.nl/en/news/press-releases/2016/11/18/28634/'>Projectruimte</a> grants from <a href="http://www.nwo.nl">NWO</a> <br />
@@ -21,8 +24,7 @@
 		<div class="col-sm-4">
 		  Contact:<br />
 		  Amar Nath and Shashi Khosla School of Information Technology, IIT Delhi <br />
-		  Hauz Khas, New Delhi 110016 <br />
-		  India <br />
+		  Hauz Khas, New Delhi 110016, India <br />
             (<a href="https://www.google.nl/maps/place/ASSISTECH/@28.5456661,77.1903999,19.25z/data=!3m1!5s0x390d1df697fdd56d:0xf6b5add87f080ca2!4m14!1m7!3m6!1s0x390d1df6b9055fb5:0x81c10b266b1ea3c0!2sIndian+Institute+Of+Technology+Delhi+(IIT+Delhi)!8m2!3d28.545718!4d77.1927679!16zL20vMDNmXzQ0!3m5!1s0x390d1df6946c9ddb:0x8263d69c1ea0328c!8m2!3d28.545343!4d77.1903352!16s%2Fg%2F1ptwyzfqg?hl=en&entry=ttu">Maps</a>, <a href="https://www.google.nl/maps/dir/Indira+Gandhi+International+Airport+(DEL),+near+shiv+murti,+Rangpuri,+New+Delhi,+Delhi/''/@28.5602825,77.109319,13z/data=!3m1!4b1!4m13!4m12!1m5!1m1!1s0x390d1b85fc2a2d89:0xbef376182c43ed9d!2m2!1d77.1006148!2d28.5566795!1m5!1m1!1s0x390d1df6b9055fb5:0x81c10b266b1ea3c0!2m2!1d77.1927679!2d28.545718?hl=en&entry=ttu">Directions</a>)
 		</div>
 	  </div>
@@ -32,3 +34,43 @@
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
 <script src="{{ site.url }}{{ site.baseurl }}/js/bootstrap.min.js"></script>
+<script>
+  // Dark mode toggle. A click saves the choice; with no saved choice the site follows the system setting.
+  (function () {
+    var root = document.documentElement;
+    var toggle = document.getElementById('theme-toggle');
+    var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function apply(theme) {
+      root.setAttribute('data-theme', theme);
+      if (!toggle) return;
+      var next = theme === 'dark' ? 'light' : 'dark';
+      var label = 'Switch to ' + next + ' mode';
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('title', label);
+      toggle.innerHTML = '<i class="fas fa-' + (theme === 'dark' ? 'sun' : 'moon') + '" aria-hidden="true"></i>';
+    }
+
+    function saved() {
+      try { return localStorage.getItem('theme'); } catch (e) { return null; }
+    }
+
+    apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+    if (toggle) {
+      toggle.addEventListener('click', function (event) {
+        event.preventDefault();
+        var theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', theme); } catch (e) {}
+        apply(theme);
+      });
+    }
+
+    if (media && media.addEventListener) {
+      media.addEventListener('change', function (event) {
+        var s = saved();
+        if (s !== 'light' && s !== 'dark') apply(event.matches ? 'dark' : 'light');
+      });
+    }
+  })();
+</script>

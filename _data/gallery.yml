@@ -1,0 +1,29 @@
+# Gallery photos, shown on /pictures/ in this order within each section.
+#
+# To add a photo:
+# 1. Save a full-size copy (at most 1600px on the long side) in images/gallery/ and a small copy (at most 720px) with the same name in images/gallery/thumbs/. Use real JPEGs, not HEIC renamed to .jpg, and remove location data.
+# 2. Add an entry below. `section` must match an `id` under `sections:` in _pages/pictures.md.
+#
+# - section: lab
+#   image: file-name.jpg
+#   caption: One short line about the photo
+
+- section: lab
+  image: lab-hands-on.jpg
+  caption: Hands-on session with the oscilloscope and dev boards
+
+- section: lab
+  image: lab-group.jpg
+  caption: The group in the Kripalani Lab
+
+- section: outings
+  image: dinner-te-amo.jpg
+  caption: Team dinner at Te Amo
+
+- section: outings
+  image: dinner-outdoors.jpg
+  caption: Dinner under the trees
+
+- section: outings
+  image: lunch-clay-oven.jpg
+  caption: Lunch at The Clay Oven

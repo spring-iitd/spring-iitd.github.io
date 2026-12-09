@@ -129,3 +129,281 @@ firstp {
 	font-size: 1.5em;
 	margin-bottom: 10px;
 }
+
+/* Gallery (_layouts/piclay.html, photos listed in _data/gallery.yml) */
+.gallery-section {
+	margin-bottom: 16px;
+}
+
+.gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 20px;
+}
+
+#picid .gallery-item {
+	margin: 0;
+}
+
+.gallery-link {
+	display: block;
+	overflow: hidden;
+	border-radius: 8px;
+	aspect-ratio: 4 / 3;
+	background-color: #eee;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+#picid .gallery-link img {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	border-radius: 0;
+	box-shadow: none;
+	object-fit: cover;
+	object-position: center 30%;
+	transition: transform 0.3s ease;
+}
+
+.gallery-link:hover img,
+.gallery-link:focus img {
+	transform: scale(1.04);
+}
+
+#picid .gallery-item figcaption {
+	margin-top: 8px;
+	text-align: left;
+	font-size: 14px;
+	color: #777;
+}
+
+.lightbox {
+	padding: 0;
+	border: none;
+	background: transparent;
+	max-width: 100vw;
+	max-height: 100vh;
+	overflow: visible;
+}
+
+.lightbox::backdrop {
+	background: rgba(0, 0, 0, 0.88);
+}
+
+.lightbox figure {
+	margin: 0;
+	text-align: center;
+}
+
+#picid .lightbox img,
+.lightbox img {
+	display: block;
+	max-width: 90vw;
+	max-height: 82vh;
+	margin: 0 auto;
+	border-radius: 4px;
+	box-shadow: none;
+}
+
+.lightbox figcaption {
+	margin-top: 12px;
+	color: #eee;
+	font-size: 16px;
+	text-align: center;
+}
+
+.lightbox button {
+	position: fixed;
+	border: none;
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+	border-radius: 50%;
+	width: 48px;
+	height: 48px;
+	font-size: 32px;
+	line-height: 44px;
+	cursor: pointer;
+}
+
+.lightbox button:hover,
+.lightbox button:focus {
+	background: rgba(255, 255, 255, 0.28);
+}
+
+.lightbox-close {
+	top: 16px;
+	right: 16px;
+}
+
+.lightbox-prev,
+.lightbox-next {
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.lightbox-prev {
+	left: 16px;
+}
+
+.lightbox-next {
+	right: 16px;
+}
+
+/* Dark mode
+   The theme is set on <html data-theme="..."> by the script in _includes/head.html.
+   The toggle in the navbar is wired up in _includes/footer.html. */
+
+#theme-toggle {
+	cursor: pointer;
+}
+
+html[data-theme="dark"] {
+	$dm-bg: #15171a;
+	$dm-surface: #1e2125;
+	$dm-surface-2: #262a2f;
+	$dm-border: #33383e;
+	$dm-text: #d5d8dc;
+	$dm-heading: #f1f3f5;
+	$dm-muted: #9aa1a8;
+	$dm-link: #5bbbe6;
+	$dm-link-hover: #8dd1f0;
+
+	color-scheme: dark;
+	background-color: $dm-bg;
+
+	body {
+		background-color: $dm-bg;
+		color: $dm-text;
+	}
+
+	h1, h2, h3, h4, h5, h6,
+	.h1, .h2, .h3, .h4, .h5, .h6,
+	strong, b, .pubtit, pubtit {
+		color: $dm-heading;
+	}
+
+	a:not(.btn) { color: $dm-link; }
+	a:not(.btn):hover, a:not(.btn):focus { color: $dm-link-hover; }
+
+	.text-muted, small, .small, figcaption, blockquote footer {
+		color: $dm-muted;
+	}
+
+	hr { border-top-color: $dm-border; }
+
+	blockquote { border-left-color: $dm-border; }
+
+	/* Navbar */
+	.navbar-default {
+		background-color: $dm-surface;
+		border-color: $dm-border;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+
+		.navbar-brand,
+		.navbar-brand:hover,
+		.navbar-brand:focus {
+			color: $dm-heading;
+		}
+
+		.navbar-nav > li > a {
+			color: $dm-muted;
+		}
+
+		.navbar-nav > li > a:hover,
+		.navbar-nav > li > a:focus,
+		.navbar-nav > .active > a,
+		.navbar-nav > .active > a:hover,
+		.navbar-nav > .active > a:focus {
+			color: $dm-heading;
+			background-color: transparent;
+		}
+
+		.navbar-toggle {
+			border-color: $dm-border;
+		}
+
+		.navbar-toggle:hover,
+		.navbar-toggle:focus {
+			background-color: $dm-surface-2;
+		}
+
+		.navbar-toggle .icon-bar {
+			background-color: $dm-text;
+		}
+
+		.navbar-collapse,
+		.navbar-form {
+			border-color: $dm-border;
+		}
+	}
+
+	/* Wells (news, research, publications) and panels (footer) */
+	.well {
+		background-color: $dm-surface;
+		border-color: $dm-border;
+		color: $dm-text;
+		box-shadow: none;
+	}
+
+	.panel {
+		background-color: $dm-bg;
+		border-color: $dm-border;
+		box-shadow: none;
+	}
+
+	.panel-footer {
+		background-color: $dm-surface;
+		border-top-color: $dm-border;
+		color: $dm-muted;
+	}
+
+	/* Tables */
+	.table > thead > tr > th,
+	.table > tbody > tr > th,
+	.table > tbody > tr > td,
+	.table > tfoot > tr > td {
+		border-color: $dm-border;
+	}
+
+	.table-striped > tbody > tr:nth-of-type(odd) {
+		background-color: $dm-surface;
+	}
+
+	/* Code */
+	code {
+		background-color: $dm-surface-2;
+		color: #f29ab8;
+	}
+
+	pre {
+		background-color: $dm-surface;
+		border-color: $dm-border;
+		color: $dm-text;
+	}
+
+	/* Buttons: the publications page sets black backgrounds inline, so give them an edge */
+	.btn-primary {
+		border-color: $dm-border;
+	}
+
+	/* Image shadows were tuned for a white page */
+	#gridid img,
+	#picid img {
+		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+	}
+
+	/* Gallery */
+	.gallery-link {
+		background-color: $dm-surface;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+	}
+
+	#picid .gallery-item figcaption {
+		color: $dm-muted;
+	}
+
+	/* Carousel controls and captions stay readable */
+	.carousel-caption {
+		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+	}
+}

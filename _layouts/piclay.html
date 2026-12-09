@@ -4,4 +4,78 @@ layout: default
 
 <div id="picid" class="col-sm-12">
   {{ content }}
+
+  {% assign gallery_base = site.url | append: site.baseurl | append: "/images/gallery/" %}
+  {% for section in page.sections %}
+  {% assign pics = site.data.gallery | where: "section", section.id %}
+  {% if pics.size > 0 %}
+  <section class="gallery-section" id="{{ section.id }}">
+    <h2>{{ section.title }}</h2>
+    <div class="gallery">
+      {% for pic in pics %}
+      <figure class="gallery-item">
+        <a href="{{ gallery_base }}{{ pic.image }}" class="gallery-link" data-caption="{{ pic.caption | escape }}">
+          <img src="{{ gallery_base }}thumbs/{{ pic.image }}" alt="{{ pic.caption | escape }}" loading="lazy">
+        </a>
+        <figcaption>{{ pic.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% endfor %}
 </div>
+
+<dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
+  <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+  <button type="button" class="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+  <figure>
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+  <button type="button" class="lightbox-next" aria-label="Next photo">&#8250;</button>
+</dialog>
+
+<script>
+  // Lightbox: click a photo to open it, arrow keys or buttons to move, Esc or a click outside to close.
+  // Without JavaScript (or <dialog> support) the links still open the full image.
+  (function () {
+    var box = document.getElementById('lightbox');
+    if (!box || typeof box.showModal !== 'function') return;
+    var links = Array.prototype.slice.call(document.querySelectorAll('.gallery-link'));
+    var img = box.querySelector('img');
+    var caption = box.querySelector('figcaption');
+    var current = 0;
+
+    function show(i) {
+      current = (i + links.length) % links.length;
+      var link = links[current];
+      img.src = link.getAttribute('href');
+      img.alt = link.getAttribute('data-caption');
+      caption.textContent = link.getAttribute('data-caption');
+    }
+
+    links.forEach(function (link, i) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        show(i);
+        box.showModal();
+      });
+    });
+
+    box.querySelector('.lightbox-close').addEventListener('click', function () { box.close(); });
+    box.querySelector('.lightbox-prev').addEventListener('click', function () { show(current - 1); });
+    box.querySelector('.lightbox-next').addEventListener('click', function () { show(current + 1); });
+
+    box.addEventListener('click', function (event) {
+      if (event.target === box) box.close();
+    });
+
+    box.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+
+    box.addEventListener('close', function () { img.removeAttribute('src'); });
+  })();
+</script>
