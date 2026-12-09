@@ -118,11 +118,3 @@
   education2: Bachelors, Mahatma Jyotiba Phule Rohilkhand University
 
 
-- name: "This could be you!"
-  photo: rock.jpg
-  info: See <a href="http://www.spring-iitd.github.io/vacancies">openings</a> for more info
-  email:
-  number_educ: 0
-  education1:
-  education2:
-  education3:

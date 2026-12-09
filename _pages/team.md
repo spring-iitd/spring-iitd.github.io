@@ -222,7 +222,3 @@ Jump to [PhD Scholars](#phd-scholars), [M.S.(R) Scholars](#msr-scholars), [Alumn
 </div>
 
 </div> -->
-
-
-<!-- ## Administrative Support
-<a href="mailto:Rijsewijk@Physics.LeidenUniv.nl">Ellie van Rijsewijk</a> is helping us (and other groups) with administration. -->

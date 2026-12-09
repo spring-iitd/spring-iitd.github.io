@@ -18,7 +18,7 @@
   tag: CORE A
   code: 
   award: 
-  pdf: https://www.cse.iitd.ernet.in/~viresh/publication/2024-asiaccs-spoton/2024-asiaccs-spoton.pdf
+  pdf: https://doi.org/10.1145/3634737.3637668
   website: 
   highlight: 1
 
@@ -30,7 +30,7 @@
   tag: CORE A
   code: https://github.com/swainsubrat/SPAT
   award: 
-  pdf: https://www.cse.iitd.ernet.in/~viresh/publication/2023-ecai-spat/2023-ecai-spat.pdf 
+  pdf: https://doi.org/10.3233/FAIA230525
   website: https://swainsubrat.github.io/spat-project # page to show details of the project or demo.
   highlight: 1
 
@@ -57,7 +57,7 @@
   tag: CORE A
   code: 
   award: 
-  pdf: https://www.cse.iitd.ernet.in/~viresh/publication/2021-acsac-pracattest/2021-acsac-pracattest.pdf
+  pdf: https://doi.org/10.1145/3485832.3485909
   website: 
   highlight: 1
 
