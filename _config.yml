@@ -41,3 +41,18 @@ kramdown:
   smart_quotes: lsquo,rsquo,ldquo,rdquo
   enable_coderay: false
   parse_block_html: true # default for kramdown is false. This will enable using Markdown links
+
+# Not part of the Jekyll site:
+# - docs/ is a separate MkDocs site, built and uploaded on its own (see building_documentation.md)
+# - sls/ is copied as-is, but its data pipeline and notes are not needed on the site
+# - venv/ is the local Python environment used to build the docs
+exclude:
+  - docs
+  - venv
+  - building_documentation.md
+  - README.md
+  - sls/node_modules
+  - sls/scripts
+  - sls/package.json
+  - sls/package-lock.json
+  - sls/README.md
