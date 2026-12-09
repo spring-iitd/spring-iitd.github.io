@@ -36,6 +36,7 @@ nav:
     - 'Proxy Login':
         - 'Setting up Proxy': "proxy_setup.md"
         - 'Log In to the Proxy': "internet_on_vm.md"
+        - 'Proxy as a System Service': "proxy-as-system-service.md"
         - 'Internet on Terminal': "internet_on_my_terminal.md"
     - 'Working Remotely':
         - "Using SSH": "ssh_session.md"
