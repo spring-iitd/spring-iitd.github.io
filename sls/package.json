@@ -1,0 +1,17 @@
+{
+  "name": "sls",
+  "version": "1.0.0",
+  "description": "SLS: Security Literature Search — search top security & cryptography conference papers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch-dblp": "node scripts/fetch-dblp.js",
+    "build-sqlite": "node scripts/build-sqlite.js",
+    "build-data": "node scripts/fetch-dblp.js && node scripts/build-sqlite.js",
+    "serve": "npx serve . -l 8000"
+  },
+  "dependencies": {
+    "sql.js-httpvfs": "^0.8.12",
+    "undici": "^8.0.2"
+  }
+}
