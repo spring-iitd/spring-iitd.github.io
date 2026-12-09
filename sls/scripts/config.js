@@ -1,7 +1,11 @@
 // Venue configuration for SLS (Security Literature Search)
 // To add a new conference/journal: add an entry here, add it to the relevant
 // group in js/utils.js (VENUE_GROUPS), add a --color-<KEY> in css/style.css,
-// then rebuild (npm run build-data-quick).
+// then rebuild (npm run build-data).
+//
+// import-dblp-dump.js matches `venue:NAME:` against the booktitles in the DBLP
+// dump. If DBLP also lists the venue's papers under other booktitles, add them
+// as `dumpBooktitles` (main track) or `dumpWorkshopBooktitles` (workshops).
 
 export const VENUES = [
   {
@@ -31,6 +35,9 @@ export const VENUES = [
     fullName: "IEEE Symposium on Security and Privacy",
     color: "#a855f7",
     dblpQuery: "venue:SP:",
+    // Other booktitles the DBLP dump uses for this venue (import-dblp-dump.js).
+    dumpBooktitles: ["S&P", "IEEE Symposium on Security and Privacy"],
+    dumpWorkshopBooktitles: ["SPW"],
   },
   {
     key: "CRYPTO",

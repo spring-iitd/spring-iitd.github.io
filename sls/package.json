@@ -5,9 +5,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "import-dump": "node scripts/import-dblp-dump.js",
     "fetch-dblp": "node scripts/fetch-dblp.js",
     "build-sqlite": "node scripts/build-sqlite.js",
-    "build-data": "node scripts/fetch-dblp.js && node scripts/build-sqlite.js",
+    "build-data": "node scripts/import-dblp-dump.js && node scripts/build-sqlite.js",
+    "build-data-api": "node scripts/fetch-dblp.js && node scripts/build-sqlite.js",
     "serve": "npx serve . -l 8000"
   },
   "dependencies": {
